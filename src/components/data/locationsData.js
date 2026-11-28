@@ -1,14 +1,28 @@
 // Central data source for the Location page.
-// `image` is left null on every branch — drop in the real photo path
-// once it's ready to import.
-// `mapQuery` is what the map searches on Google Maps: "Isla Del Cafe - <branch>",
-// which finds the branch's own Google listing. If a pin lands in the wrong
-// spot, refine that text or add exact latitude/longitude.
-// `latitude` / `longitude` (decimal degrees) pin the EXACT spot. Fill them in
-// per branch (Google Maps: right-click the store -> click the coordinates to
-// copy them). While null, the map falls back to searching `mapQuery`.
+//
+// `image` is the branch's poster (src/assets/locations). The posters already
+// contain the branch name, address, hours and socials, so the card shows the
+// image only; `name`, `address` and `hours` are still used for the map popup
+// title and for the image's accessible (alt) text — keep them in sync with the
+// poster when anything changes.
+//
+// Map pins: `latitude` / `longitude` (decimal degrees) pin the EXACT spot.
+// Where they are null, the map falls back to searching `mapQuery`
+// ("Isla Del Cafe - <branch>"). To get exact coordinates for a branch: Google
+// Maps -> right-click the store -> click the coordinates to copy them.
+//
 // Once the backend exists, the Location page loads this list from the API
 // instead (see src/services/locationsApi.js); this file is then the fallback.
+
+import urgelloPhoto from "../../assets/locations/Isla-Urgello.jpg";
+import citPhoto from "../../assets/locations/Isla-CIT.jpg";
+import baniladPhoto from "../../assets/locations/Isla-Banilad.jpg";
+import uvPhoto from "../../assets/locations/Isla-UV.jpg";
+import mandauePhoto from "../../assets/locations/Isla-Mandaue.jpg";
+import talisayPhoto from "../../assets/locations/Isla-Talisay.jpg";
+import bulacaoPhoto from "../../assets/locations/Isla-Bulacao.jpg";
+import carcarPhoto from "../../assets/locations/Isla-Carcar.jpg";
+import inayawanPhoto from "../../assets/locations/Isla-Inayawan.jpg";
 
 export const locations = [
   {
@@ -17,10 +31,10 @@ export const locations = [
     address: "AB Aznar Rd",
     hours: ["WEEKDAYS | 6AM – 1AM", "WEEKENDS | 9AM – 1AM"],
     social: "isladelcafe.ph",
-    mapQuery: "Isla Del Cafe - SWU Urgello",
-    latitude: null,
-    longitude: null,
-    image: null,
+    mapQuery: "Isla del Café",
+    latitude: 10.302894099483222,
+    longitude: 123.89030300077113,
+    image: urgelloPhoto,
   },
   {
     id: "cit-university",
@@ -31,7 +45,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - CIT University",
     latitude: null,
     longitude: null,
-    image: null,
+    image: citPhoto,
   },
   {
     id: "banilad",
@@ -42,7 +56,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Banilad",
     latitude: null,
     longitude: null,
-    image: null,
+    image: baniladPhoto,
   },
   {
     id: "uv-main",
@@ -51,9 +65,9 @@ export const locations = [
     hours: ["MONDAY – SUNDAY", "8AM – 12AM"],
     social: "isladelcafe.uvmain",
     mapQuery: "Isla Del Cafe - UV Main",
-    latitude: null,
-    longitude: null,
-    image: null,
+    latitude: 10.299202121618668,
+    longitude: 123.90068449177993,
+    image: uvPhoto,
   },
   {
     id: "mandaue",
@@ -64,7 +78,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Mandaue",
     latitude: null,
     longitude: null,
-    image: null,
+    image: mandauePhoto,
   },
   {
     id: "talisay",
@@ -75,7 +89,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Talisay",
     latitude: null,
     longitude: null,
-    image: null,
+    image: talisayPhoto,
   },
   {
     id: "bulacao",
@@ -83,10 +97,10 @@ export const locations = [
     address: "Boundary Commercial Building, Bulacao",
     hours: ["MON – SAT | 9:30AM – 10PM", "SUNDAYS | 12PM – 10PM"],
     social: "isladelcafe.bulacao",
-    mapQuery: "Isla Del Cafe - Bulacao",
+    mapQuery: "Isla del Café - Pardo",
     latitude: null,
     longitude: null,
-    image: null,
+    image: bulacaoPhoto,
   },
   {
     id: "carcar-city",
@@ -97,7 +111,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Carcar City",
     latitude: null,
     longitude: null,
-    image: null,
+    image: carcarPhoto,
   },
   {
     id: "inayawan",
@@ -108,6 +122,6 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Inayawan",
     latitude: null,
     longitude: null,
-    image: null,
+    image: inayawanPhoto,
   },
 ];
