@@ -11,13 +11,6 @@
 // ("Isla Del Cafe - <branch>"). To get exact coordinates for a branch: Google
 // Maps -> right-click the store -> click the coordinates to copy them.
 //
-// Order links (Order Now flow): `orderLinks` maps a platform id (see
-// platformsData.js) to that branch's own store page on the platform:
-//   orderLinks: { grabfood: { url, isSample }, foodpanda: { url, isSample } }
-// A platform with no entry is simply not offered for that branch, and a branch
-// with no links shows "delivery link coming soon". `isSample: true` marks a
-// placeholder link that the owner still has to confirm.
-//
 // Once the backend exists, the Location page loads this list from the API
 // instead (see src/services/locationsApi.js); this file is then the fallback.
 
@@ -38,6 +31,7 @@ export const locations = [
     address: "AB Aznar Rd",
     hours: ["WEEKDAYS | 6AM – 1AM", "WEEKENDS | 9AM – 1AM"],
     social: "isladelcafe.ph",
+<<<<<<< HEAD
     mapQuery: "Isla Del Cafe - SWU Urgello",
     latitude: 10.302754547740046,
     longitude: 123.89003488741153,
@@ -45,6 +39,11 @@ export const locations = [
       grabfood: { url: "https://food.grab.com/", isSample: true },
       foodpanda: { url: "https://www.foodpanda.ph/restaurant/ssjj/isla-del-cafe-swu-urgello", isSample: true },
     },
+=======
+    mapQuery: "Isla del Café",
+    latitude: 10.302894099483222,
+    longitude: 123.89030300077113,
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: urgelloPhoto,
   },
   {
@@ -56,10 +55,13 @@ export const locations = [
     mapQuery: "Isla Del Cafe - CIT University",
     latitude: null,
     longitude: null,
+<<<<<<< HEAD
     orderLinks: {
       grabfood: { url: "https://food.grab.com/", isSample: true },
       foodpanda: { url: "https://www.foodpanda.ph/restaurant/axeo/isla-del-cafe-cit-university", isSample: true },
     },
+=======
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: citPhoto,
   },
   {
@@ -71,7 +73,10 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Banilad",
     latitude: null,
     longitude: null,
+<<<<<<< HEAD
     orderLinks: {},
+=======
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: baniladPhoto,
   },
   {
@@ -83,7 +88,10 @@ export const locations = [
     mapQuery: "Isla Del Cafe - UV Main",
     latitude: 10.299202121618668,
     longitude: 123.90068449177993,
+<<<<<<< HEAD
     orderLinks: {},
+=======
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: uvPhoto,
   },
   {
@@ -95,10 +103,13 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Mandaue",
     latitude: null,
     longitude: null,
+<<<<<<< HEAD
     orderLinks: {
       grabfood: { url: "https://food.grab.com/", isSample: true },
       foodpanda: { url: "https://www.foodpanda.ph/restaurant/oa3x/isla-del-cafe-one-centro", isSample: true },
     },
+=======
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: mandauePhoto,
   },
   {
@@ -110,10 +121,13 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Talisay",
     latitude: null,
     longitude: null,
+<<<<<<< HEAD
     orderLinks: {
       grabfood: { url: "https://food.grab.com/", isSample: true },
       foodpanda: { url: "https://www.foodpanda.ph/restaurant/g78k/isla-del-cafe-talisay", isSample: true },
     },
+=======
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: talisayPhoto,
   },
   {
@@ -122,10 +136,16 @@ export const locations = [
     address: "Boundary Commercial Building, Bulacao",
     hours: ["MON – SAT | 9:30AM – 10PM", "SUNDAYS | 12PM – 10PM"],
     social: "isladelcafe.bulacao",
+<<<<<<< HEAD
     mapQuery: "Isla Del Cafe - Bulacao",
     latitude: 10.28072275463347,
     longitude: 123.85276163730686,
     orderLinks: {},
+=======
+    mapQuery: "Isla del Café - Pardo",
+    latitude: null,
+    longitude: null,
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: bulacaoPhoto,
   },
   {
@@ -137,7 +157,10 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Carcar City",
     latitude: null,
     longitude: null,
+<<<<<<< HEAD
     orderLinks: {},
+=======
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: carcarPhoto,
   },
   {
@@ -149,7 +172,10 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Inayawan",
     latitude: null,
     longitude: null,
+<<<<<<< HEAD
     orderLinks: {},
+=======
+>>>>>>> b8863c7f5b3a4c26a4a345b0654de0a777113005
     image: inayawanPhoto,
   },
 ];
