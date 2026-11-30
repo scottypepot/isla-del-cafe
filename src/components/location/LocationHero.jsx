@@ -3,7 +3,7 @@ import locationHeroBg from "../../assets/homepage.jpg";
 
 function LocationHero() {
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative w-full">
       {/* Background image — same photo as the homepage hero */}
       <div
         className="absolute inset-0 bg-neutral-800"
@@ -15,7 +15,7 @@ function LocationHero() {
       />
       <div className="absolute inset-0 bg-black/60" />
 
-      <div className="relative z-10">
+      <div className="relative z-20">
         <Navbar />
         <div
           className="flex items-center justify-center text-center px-6"

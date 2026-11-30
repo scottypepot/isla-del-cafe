@@ -20,10 +20,15 @@
 //     longitude: 123.9111,
 //     mapQuery:  "…",                           // optional text search used only when there are no coordinates
 //     image:     "https://…/banilad.jpg"        // optional photo URL
+//     orderLinks: {                             // optional, per delivery platform
+//       grabfood:  { url: "https://food.grab.com/…" },
+//       foodpanda: { url: "https://www.foodpanda.ph/restaurant/…" }
+//     }                                         // (a bare URL string also works)
 //   }
 // Missing optional fields are fine; unusable coordinates are ignored.
 
 import { locations as bundledLocations } from "../components/data/locationsData.js";
+import { platforms } from "../components/data/platformsData.js";
 
 const API_URL = (import.meta.env?.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
 
@@ -33,6 +38,38 @@ function toCoordinate(value, limit) {
   if (value === null || value === undefined || value === "") return null;
   const number = Number(value);
   return Number.isFinite(number) && Math.abs(number) <= limit ? number : null;
+}
+
+// Keeps only order links that are https and on a platform's approved domain
+// (see platformsData.js). Anything else is dropped rather than shown.
+function normalizeOrderLinks(raw) {
+  const links = {};
+  if (!raw || typeof raw !== "object") return links;
+
+  for (const platform of platforms) {
+    const entry = raw[platform.id];
+    const rawUrl = typeof entry === "string" ? entry : entry?.url;
+    if (!rawUrl) continue;
+
+    let url;
+    try {
+      url = new URL(String(rawUrl).trim());
+    } catch {
+      continue;
+    }
+
+    const isApprovedHost = platform.hosts.some(
+      (host) => url.hostname === host || url.hostname.endsWith(`.${host}`),
+    );
+    if (url.protocol !== "https:" || !isApprovedHost) continue;
+
+    links[platform.id] = {
+      url: url.href,
+      isSample: typeof entry === "object" && entry.isSample === true,
+    };
+  }
+
+  return links;
 }
 
 function normalizeLocation(raw) {
@@ -63,6 +100,7 @@ function normalizeLocation(raw) {
       ? String(raw.mapQuery)
       : `Isla Del Cafe - ${name}`,
     image: raw?.image || null,
+    orderLinks: normalizeOrderLinks(raw?.orderLinks),
   };
 }
 
