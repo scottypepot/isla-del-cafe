@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import islaLogo from "../../assets/islalogo.png";
+import OrderButton from "../order/OrderButton.jsx";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -146,6 +147,9 @@ export default function Navbar() {
               </ul>
             )}
           </li>
+          <li>
+            <OrderButton variant="nav" />
+          </li>
         </ul>
 
         {/* Mobile menu toggle */}
@@ -207,6 +211,13 @@ export default function Navbar() {
               <Link to="/franchise" onClick={() => setMobileOpen(false)}>
                 Franchise Inquiry
               </Link>
+            </li>
+            <li>
+              <OrderButton
+                variant="nav"
+                className="w-full py-3"
+                onClick={() => setMobileOpen(false)}
+              />
             </li>
           </ul>
         </div>

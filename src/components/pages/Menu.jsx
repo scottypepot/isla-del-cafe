@@ -4,6 +4,7 @@ import Footer from "../layout/Footer.jsx";
 import MenuHero from "../menu/MenuHero.jsx";
 import MenuFilter from "../menu/MenuFilter.jsx";
 import MenuGrid from "../menu/MenuGrid.jsx";
+import OrderButton from "../order/OrderButton.jsx";
 import { categories, drinkTags, menuItems } from "../data/menuData.js";
 
 function Menu() {
@@ -66,6 +67,16 @@ function Menu() {
         </div>
 
         <MenuGrid items={visibleItems} />
+      </section>
+
+      <section className="bg-isla-black px-6 py-14 text-center sm:px-10 sm:py-16">
+        <h2 className="font-sans text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Craving something from the menu?
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl font-sans text-base text-white/70">
+          Order delivery from your nearest Isla on GrabFood or foodpanda.
+        </p>
+        <OrderButton variant="nav" className="mt-8 px-10 py-4" />
       </section>
 
       <Footer />

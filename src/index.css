@@ -22,6 +22,20 @@ body {
   background-color: var(--color-isla-cream);
 }
 
+/* No dragging of images, links or buttons (no ghost image or URL preview).
+   Text stays selectable. See also hooks/useDisableDrag.js for other browsers. */
+img,
+a,
+button {
+  -webkit-user-drag: none;
+}
+
+img,
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* ---------------------------------- */
 /* Page transition (App.jsx)          */
 /* ---------------------------------- */

@@ -5,12 +5,16 @@ import Menu from "./components/pages/Menu.jsx";
 import Location from "./components/pages/Location.jsx";
 import Franchise from "./components/pages/Franchise.jsx";
 import OurStory from "./components/pages/OurStory.jsx";
+import OrderProvider from "./components/order/OrderProvider.jsx";
+import useDisableDrag from "./hooks/useDisableDrag.js";
 import palmTree from "./assets/palm-tree.png";
 
 const LOADER_DURATION = 650; // how long the branded loader stays fully visible
 const FADE_DURATION = 300; // how long its exit fade takes
 
 function App() {
+  useDisableDrag();
+
   const { pathname, search, hash } = useLocation();
   const routeKey = pathname + search;
 
@@ -84,7 +88,7 @@ function App() {
   }, [hash]);
 
   return (
-    <>
+    <OrderProvider>
       {isLoading && (
         <div
           className={`fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-isla-black transition-opacity ${
@@ -119,7 +123,7 @@ function App() {
           {/* /contact route goes here once that page exists */}
         </Routes>
       </div>
-    </>
+    </OrderProvider>
   );
 }
 
