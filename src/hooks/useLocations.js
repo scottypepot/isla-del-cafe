@@ -21,17 +21,22 @@ export default function useLocations() {
   useEffect(() => {
     if (!isApiConfigured) return;
 
-    const controller = new AbortController();
+    let isActive = true;
 
-    fetchLocations({ signal: controller.signal })
-      .then((locations) => setState({ locations, isLoading: false }))
+    fetchLocations()
+      .then((locations) => {
+        if (isActive) setState({ locations, isLoading: false });
+      })
       .catch((error) => {
-        if (error.name === "AbortError") return;
         console.warn("Could not load locations from the API:", error);
-        setState({ locations: getBundledLocations(), isLoading: false });
+        if (isActive) {
+          setState({ locations: getBundledLocations(), isLoading: false });
+        }
       });
 
-    return () => controller.abort();
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   return state;

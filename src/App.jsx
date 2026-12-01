@@ -5,8 +5,11 @@ import Menu from "./components/pages/Menu.jsx";
 import Location from "./components/pages/Location.jsx";
 import Franchise from "./components/pages/Franchise.jsx";
 import OurStory from "./components/pages/OurStory.jsx";
+import NotFound from "./components/pages/NotFound.jsx";
 import OrderProvider from "./components/order/OrderProvider.jsx";
 import useDisableDrag from "./hooks/useDisableDrag.js";
+import useDocumentMeta from "./hooks/useDocumentMeta.js";
+import { getPageMeta } from "./components/data/pageMeta.js";
 import palmTree from "./assets/palm-tree.png";
 
 const LOADER_DURATION = 650; // how long the branded loader stays fully visible
@@ -16,6 +19,7 @@ function App() {
   useDisableDrag();
 
   const { pathname, search, hash } = useLocation();
+  useDocumentMeta(getPageMeta(pathname));
   const routeKey = pathname + search;
 
   const [isLoading, setIsLoading] = useState(false);
@@ -121,6 +125,7 @@ function App() {
           <Route path="/franchise" element={<Franchise />} />
           <Route path="/our-story" element={<OurStory />} />
           {/* /contact route goes here once that page exists */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </OrderProvider>

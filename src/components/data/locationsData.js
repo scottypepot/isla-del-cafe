@@ -11,18 +11,25 @@
 // ("Isla Del Cafe - <branch>"). To get exact coordinates for a branch: Google
 // Maps -> right-click the store -> click the coordinates to copy them.
 //
+// Order links (Order Now flow): `orderLinks` maps a platform id (see
+// platformsData.js) to that branch's own store page on the platform:
+//   orderLinks: { grabfood: { url, isSample }, foodpanda: { url, isSample } }
+// A platform with no entry is simply not offered for that branch, and a branch
+// with no links shows "delivery link coming soon". `isSample: true` marks a
+// placeholder link that the owner still has to confirm.
+//
 // Once the backend exists, the Location page loads this list from the API
 // instead (see src/services/locationsApi.js); this file is then the fallback.
 
-import urgelloPhoto from "../../assets/locations/Isla-Urgello.jpg";
-import citPhoto from "../../assets/locations/Isla-CIT.jpg";
-import baniladPhoto from "../../assets/locations/Isla-Banilad.jpg";
-import uvPhoto from "../../assets/locations/Isla-UV.jpg";
-import mandauePhoto from "../../assets/locations/Isla-Mandaue.jpg";
-import talisayPhoto from "../../assets/locations/Isla-Talisay.jpg";
-import bulacaoPhoto from "../../assets/locations/Isla-Bulacao.jpg";
-import carcarPhoto from "../../assets/locations/Isla-Carcar.jpg";
-import inayawanPhoto from "../../assets/locations/Isla-Inayawan.jpg";
+import urgelloPhoto from "../../assets/locations/Isla-Urgello.webp";
+import citPhoto from "../../assets/locations/Isla-CIT.webp";
+import baniladPhoto from "../../assets/locations/Isla-Banilad.webp";
+import uvPhoto from "../../assets/locations/Isla-UV.webp";
+import mandauePhoto from "../../assets/locations/Isla-Mandaue.webp";
+import talisayPhoto from "../../assets/locations/Isla-Talisay.webp";
+import bulacaoPhoto from "../../assets/locations/Isla-Bulacao.webp";
+import carcarPhoto from "../../assets/locations/Isla-Carcar.webp";
+import inayawanPhoto from "../../assets/locations/Isla-Inayawan.webp";
 
 export const locations = [
   {
@@ -31,9 +38,13 @@ export const locations = [
     address: "AB Aznar Rd",
     hours: ["WEEKDAYS | 6AM – 1AM", "WEEKENDS | 9AM – 1AM"],
     social: "isladelcafe.ph",
-    mapQuery: "Isla del Café",
-    latitude: 10.302894099483222,
-    longitude: 123.89030300077113,
+    mapQuery: "Isla Del Cafe - SWU Urgello",
+    latitude: 10.302754547740046,
+    longitude: 123.89003488741153,
+    orderLinks: {
+      grabfood: { url: "https://food.grab.com/", isSample: true },
+      foodpanda: { url: "https://www.foodpanda.ph/restaurant/ssjj/isla-del-cafe-swu-urgello", isSample: true },
+    },
     image: urgelloPhoto,
   },
   {
@@ -45,6 +56,10 @@ export const locations = [
     mapQuery: "Isla Del Cafe - CIT University",
     latitude: null,
     longitude: null,
+    orderLinks: {
+      grabfood: { url: "https://food.grab.com/", isSample: true },
+      foodpanda: { url: "https://www.foodpanda.ph/restaurant/axeo/isla-del-cafe-cit-university", isSample: true },
+    },
     image: citPhoto,
   },
   {
@@ -56,6 +71,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Banilad",
     latitude: null,
     longitude: null,
+    orderLinks: {},
     image: baniladPhoto,
   },
   {
@@ -67,6 +83,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - UV Main",
     latitude: 10.299202121618668,
     longitude: 123.90068449177993,
+    orderLinks: {},
     image: uvPhoto,
   },
   {
@@ -78,6 +95,10 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Mandaue",
     latitude: null,
     longitude: null,
+    orderLinks: {
+      grabfood: { url: "https://food.grab.com/", isSample: true },
+      foodpanda: { url: "https://www.foodpanda.ph/restaurant/oa3x/isla-del-cafe-one-centro", isSample: true },
+    },
     image: mandauePhoto,
   },
   {
@@ -89,6 +110,10 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Talisay",
     latitude: null,
     longitude: null,
+    orderLinks: {
+      grabfood: { url: "https://food.grab.com/", isSample: true },
+      foodpanda: { url: "https://www.foodpanda.ph/restaurant/g78k/isla-del-cafe-talisay", isSample: true },
+    },
     image: talisayPhoto,
   },
   {
@@ -97,9 +122,10 @@ export const locations = [
     address: "Boundary Commercial Building, Bulacao",
     hours: ["MON – SAT | 9:30AM – 10PM", "SUNDAYS | 12PM – 10PM"],
     social: "isladelcafe.bulacao",
-    mapQuery: "Isla del Café - Pardo",
-    latitude: null,
-    longitude: null,
+    mapQuery: "Isla Del Cafe - Bulacao",
+    latitude: 10.28072275463347,
+    longitude: 123.85276163730686,
+    orderLinks: {},
     image: bulacaoPhoto,
   },
   {
@@ -111,6 +137,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Carcar City",
     latitude: null,
     longitude: null,
+    orderLinks: {},
     image: carcarPhoto,
   },
   {
@@ -122,6 +149,7 @@ export const locations = [
     mapQuery: "Isla Del Cafe - Inayawan",
     latitude: null,
     longitude: null,
+    orderLinks: {},
     image: inayawanPhoto,
   },
 ];

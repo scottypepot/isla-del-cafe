@@ -247,6 +247,8 @@ function Field({
   type = "text",
   placeholder,
   icon,
+  maxLength,
+  autoComplete,
 }) {
   return (
     <div>
@@ -269,6 +271,8 @@ function Field({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
+          maxLength={maxLength}
+          autoComplete={autoComplete}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
           className={`w-full rounded-md border bg-white py-3 font-sans text-sm text-isla-black transition-colors focus:outline-none ${
@@ -444,6 +448,8 @@ function FranchiseForm() {
                   error={errors.fullName}
                   placeholder="Juan Dela Cruz"
                   icon={<UserIcon />}
+                  maxLength={100}
+                  autoComplete="name"
                 />
                 <Field
                   label="Email Address"
@@ -454,6 +460,8 @@ function FranchiseForm() {
                   error={errors.email}
                   placeholder="juan@email.com"
                   icon={<MailIcon />}
+                  maxLength={254}
+                  autoComplete="email"
                 />
                 <Field
                   label="Phone Number"
@@ -464,6 +472,8 @@ function FranchiseForm() {
                   error={errors.phone}
                   placeholder="+63 912 345 6789"
                   icon={<PhoneIcon />}
+                  maxLength={20}
+                  autoComplete="tel"
                 />
                 <Field
                   label="Preferred City / Area"
@@ -473,6 +483,7 @@ function FranchiseForm() {
                   error={errors.preferredLocation}
                   placeholder="e.g. Mandaue City"
                   icon={<PinIcon />}
+                  maxLength={100}
                 />
               </div>
             </div>
@@ -519,6 +530,7 @@ function FranchiseForm() {
                 aria-invalid={errors.message ? "true" : undefined}
                 aria-describedby={errors.message ? "message-error" : undefined}
                 rows={4}
+                maxLength={2000}
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Your background, why you're interested in an Isla Del Café franchise, timeline, etc."
