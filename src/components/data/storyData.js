@@ -14,11 +14,11 @@
 // for the owner's own photography (the `data-asset-slot` names on the page
 // match the keys used here).
 
-import introPhoto from "../../assets/locationsection-homepage.jpg";
-import chapterOnePhoto from "../../assets/menu-section-navbar.jpg";
-import chapterTwoPhoto from "../../assets/homepage.jpg";
-import chapterThreePhoto from "../../assets/matcha-menu.jpg";
-import chapterFourPhoto from "../../assets/milk-menu.jpg";
+import introPhoto from "../../assets/locationsection-homepage.webp";
+import chapterOnePhoto from "../../assets/menu-section-navbar.webp";
+import chapterTwoPhoto from "../../assets/homepage.webp";
+import chapterThreePhoto from "../../assets/matcha-menu.webp";
+import chapterFourPhoto from "../../assets/milk-menu.webp";
 
 // How each placeholder photo is framed inside its 4:3 slot. The "drinks only"
 // crop trims the printed category title off the menu artwork so it reads as a

@@ -1,5 +1,5 @@
 import Navbar from "../layout/Navbar.jsx";
-import locationHeroBg from "../../assets/homepage.jpg";
+import locationHeroBg from "../../assets/homepage.webp";
 
 function LocationHero() {
   return (

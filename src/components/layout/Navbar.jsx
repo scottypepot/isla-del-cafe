@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import islaLogo from "../../assets/islalogo.png";
+import islaLogo from "../../assets/islalogo.webp";
 import OrderButton from "../order/OrderButton.jsx";
 
 const NAV_LINKS = [

@@ -108,24 +108,82 @@ export function getBundledLocations() {
   return bundledLocations.map(normalizeLocation);
 }
 
-export async function fetchLocations({ signal } = {}) {
-  if (!isApiConfigured) return getBundledLocations();
+// ---- Request handling -------------------------------------------------------
+// - Timeout: a hung request is cancelled after REQUEST_TIMEOUT_MS.
+// - Retry: network errors, timeouts, 429 and 5xx are retried up to MAX_RETRIES
+//   times with exponential backoff + jitter. Other 4xx errors and malformed
+//   responses fail immediately (retrying would not help).
+// - De-duplication + cache: everyone asking for the list at the same time
+//   shares one request, and a successful result is reused for CACHE_TTL_MS.
+//   Failures are never cached, so the next visit tries again.
+// On failure the caller (useLocations) falls back to the bundled list.
 
-  const response = await fetch(`${API_URL}/locations`, {
-    signal,
-    headers: { Accept: "application/json" },
+const REQUEST_TIMEOUT_MS = 8000;
+const MAX_RETRIES = 2;
+const RETRY_BASE_DELAY_MS = 500;
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
+async function requestOnce() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(`${API_URL}/locations`, {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) {
+      const error = new Error(`Locations request failed (${response.status})`);
+      error.status = response.status;
+      throw error;
+    }
+
+    const payload = await response.json();
+    const list = Array.isArray(payload)
+      ? payload
+      : (payload?.data ?? payload?.locations);
+    if (!Array.isArray(list)) {
+      throw new Error("Locations response was not a list");
+    }
+
+    return list.map(normalizeLocation).filter((item) => item.name);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function isRetryable(error) {
+  return (
+    error.name === "AbortError" || // timeout
+    error.name === "TypeError" || // network failure
+    error.status === 429 ||
+    error.status >= 500
+  );
+}
+
+async function requestWithRetry() {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await requestOnce();
+    } catch (error) {
+      if (attempt >= MAX_RETRIES || !isRetryable(error)) throw error;
+      const delay = RETRY_BASE_DELAY_MS * 2 ** attempt + Math.random() * 250;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+}
+
+let cached = null; // { promise, expiresAt }
+
+export function fetchLocations() {
+  if (!isApiConfigured) return Promise.resolve(getBundledLocations());
+
+  if (cached && cached.expiresAt > Date.now()) return cached.promise;
+
+  const promise = requestWithRetry();
+  cached = { promise, expiresAt: Date.now() + CACHE_TTL_MS };
+  promise.catch(() => {
+    if (cached?.promise === promise) cached = null;
   });
-  if (!response.ok) {
-    throw new Error(`Locations request failed (${response.status})`);
-  }
-
-  const payload = await response.json();
-  const list = Array.isArray(payload)
-    ? payload
-    : (payload?.data ?? payload?.locations);
-  if (!Array.isArray(list)) {
-    throw new Error("Locations response was not a list");
-  }
-
-  return list.map(normalizeLocation).filter((item) => item.name);
+  return promise;
 }

@@ -8,8 +8,8 @@
 // that isn't https on one of these hosts is dropped (see locationsApi.js), so
 // a bad or tampered API response can't send customers to a look-alike site.
 
-import grabFoodLogo from "../../assets/grab-logo.png";
-import foodPandaLogo from "../../assets/foodpanda-logo.png";
+import grabFoodLogo from "../../assets/grab-logo.webp";
+import foodPandaLogo from "../../assets/foodpanda-logo.webp";
 
 // While true, links flagged `isSample: true` show a "Demo link" tag and a
 // short note in the Order Now dialog. Set to false once every branch has its

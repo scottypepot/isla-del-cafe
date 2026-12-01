@@ -1,5 +1,5 @@
 import Navbar from "../layout/Navbar";
-import menuNavbarBg from "../../assets/menu-section-navbar.jpg";
+import menuNavbarBg from "../../assets/menu-section-navbar.webp";
 
 function MenuHero() {
   return (
