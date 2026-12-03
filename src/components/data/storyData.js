@@ -6,7 +6,9 @@
 // layout, animations and responsiveness are already done.
 //
 // Every block has a `note` describing exactly what the owner needs to
-// provide. While SHOW_PLACEHOLDER_NOTES is true, those notes are shown on the
+// provide. SHOW_PLACEHOLDER_NOTES is the one switch for the whole site: it also
+// controls the notes on the Franchise page (franchiseData.js). While it is true,
+// those notes are shown on the
 // page as dashed "Owner to provide" callouts so nothing placeholder can be
 // mistaken for final copy. Set it to false before going live.
 //

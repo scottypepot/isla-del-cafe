@@ -1,4 +1,5 @@
 import Navbar from "../layout/Navbar.jsx";
+import heroBackground from "../../assets/locationsection-homepage.webp";
 
 function FranchiseHero() {
   return (
@@ -7,9 +8,9 @@ function FranchiseHero() {
       <div
         className="absolute inset-0 bg-neutral-800"
         style={{
+          backgroundImage: `url(${heroBackground})`,
           backgroundSize: "cover",
-          backgroundPosition: "center",
-          // backgroundImage: "url('/franchise-hero.jpg')",
+          backgroundPosition: "center 40%",
         }}
       />
       <div className="absolute inset-0 bg-black/60" />

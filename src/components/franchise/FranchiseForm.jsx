@@ -1,6 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import palmTree from "../../assets/palm-tree.png";
-import { CheckIcon } from "../ui/icons.jsx";
+import PlaceholderNote from "../story/PlaceholderNote.jsx";
+import { submitInquiry, isDemoMode } from "../../services/franchiseApi.js";
+import {
+  budgetOptions,
+  timelineOptions,
+  spaceOptions,
+  experienceOptions,
+  sourceOptions,
+  franchiseContact,
+} from "../data/franchiseData.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,31 +30,29 @@ const DISPOSABLE_EMAIL_DOMAINS = [
 
 const PHONE_PATTERN = /^[0-9+()\-.\s]{7,20}$/;
 
-const BUDGET_OPTIONS = [
-  "Under ₱500,000",
-  "₱500,000 – ₱1,000,000",
-  "₱1,000,000 – ₱3,000,000",
-  "₱3,000,000+",
-  "Not sure yet",
-];
-
-const WHY_FRANCHISE = [
-  "Proven café concept with a growing local following",
-  "Full training, recipes, and operations playbook provided",
-  "Ongoing marketing and brand support from the team",
-  "Site selection guidance based on our own store data",
-];
-
 // Order of the fields on screen — used to focus the first invalid one.
-const FIELD_ORDER = ["fullName", "email", "phone", "preferredLocation", "message"];
+const FIELD_ORDER = [
+  "fullName",
+  "email",
+  "phone",
+  "preferredLocation",
+  "budget",
+  "openingTimeline",
+  "consent",
+];
 
 const INITIAL_FORM = {
   fullName: "",
   email: "",
   phone: "",
   preferredLocation: "",
-  budget: BUDGET_OPTIONS[0],
+  budget: "",
+  openingTimeline: "",
+  hasSpace: "",
+  experience: "",
+  source: "",
   message: "",
+  consent: false,
   website: "", // honeypot — real users never see or fill this
 };
 
@@ -77,9 +84,17 @@ function validate(form) {
     errors.preferredLocation = "Tell us your preferred city or area.";
   }
 
-  if (form.message.trim().length < 20) {
-    errors.message =
-      "Tell us a bit more about your interest (at least 20 characters).";
+  if (!form.budget) {
+    errors.budget = "Choose an estimated investment budget.";
+  }
+
+  if (!form.openingTimeline) {
+    errors.openingTimeline = "Choose when you hope to open.";
+  }
+
+  if (!form.consent) {
+    errors.consent =
+      "Please confirm that we may contact you about your inquiry.";
   }
 
   return errors;
@@ -175,6 +190,42 @@ function WalletIcon() {
       <rect x="2" y="6" width="20" height="14" rx="2" />
       <path d="M2 10h20" />
       <circle cx="17" cy="14.5" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+function BriefcaseIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18" />
     </svg>
   );
 }
@@ -293,21 +344,89 @@ function Field({
   );
 }
 
+function SelectField({
+  label,
+  name,
+  value,
+  onChange,
+  options,
+  error,
+  icon,
+  optional = false,
+}) {
+  return (
+    <div>
+      <label
+        htmlFor={name}
+        className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-isla-black/70"
+      >
+        {label}
+        {optional && (
+          <span className="ml-1 font-normal normal-case tracking-normal text-isla-black/40">
+            (optional)
+          </span>
+        )}
+      </label>
+      <div className="relative">
+        {icon && (
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-isla-black/35">
+            {icon}
+          </span>
+        )}
+        <select
+          id={name}
+          name={name}
+          value={value}
+          onChange={onChange}
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={error ? `${name}-error` : undefined}
+          className={`w-full appearance-none rounded-md border bg-white py-3 pr-10 font-sans text-sm transition-colors focus:outline-none ${
+            icon ? "pl-10" : "pl-4"
+          } ${value ? "text-isla-black" : "text-isla-black/45"} ${
+            error
+              ? "border-red-500 focus:border-red-500"
+              : "border-isla-black/20 focus:border-isla-gold"
+          }`}
+        >
+          <option value="">Select…</option>
+          {options.map((option) => (
+            <option key={option} value={option} className="text-isla-black">
+              {option}
+            </option>
+          ))}
+        </select>
+        <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-isla-black/35">
+          <ChevronIcon />
+        </span>
+      </div>
+      {error && (
+        <p id={`${name}-error`} className="mt-1.5 font-sans text-xs text-red-500">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function FranchiseForm() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  // Set the instant a send starts, so a very fast double submit (e.g. a held
+  // Enter key) can't send twice before the disabled button has re-rendered.
+  const isSendingRef = useRef(false);
 
   const handleChange = (event) => {
-    const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = event.target;
+    setForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSendingRef.current) return;
 
     // Honeypot: real visitors never see or fill this field. If it's
     // filled, silently pretend the form succeeded instead of tipping
@@ -325,22 +444,31 @@ function FranchiseForm() {
       return;
     }
 
+    isSendingRef.current = true;
     setIsSubmitting(true);
     setSubmitError("");
 
     try {
-    // TODO: replace this with a real submission once the backend/email
-    // service is wired up (e.g. EmailJS, or a POST to your own API
-    // endpoint). This currently just simulates a network request so
-    // the full UI/UX is ready — swapping this block for a real call
-    // is the only change needed later.
-      await new Promise((resolve) => setTimeout(resolve, 700));
+      await submitInquiry({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        preferredLocation: form.preferredLocation.trim(),
+        budget: form.budget,
+        openingTimeline: form.openingTimeline,
+        hasSpace: form.hasSpace,
+        experience: form.experience,
+        source: form.source,
+        message: form.message.trim(),
+        consent: form.consent,
+      });
       setIsSubmitted(true);
     } catch {
       setSubmitError(
         "Something went wrong sending your inquiry. Please try again, or contact us directly.",
       );
     } finally {
+      isSendingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -369,25 +497,17 @@ function FranchiseForm() {
             about yourself and we'll take it from there.
           </p>
 
-          <ul className="mt-8 flex flex-col gap-3.5">
-            {WHY_FRANCHISE.map((point) => (
-              <li key={point} className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-isla-gold text-isla-black">
-                  <CheckIcon />
-                </span>
-                <span className="font-sans text-sm text-white/85">{point}</span>
-              </li>
-            ))}
-          </ul>
-
           <div className="mt-10 border-t border-white/10 pt-6">
             <p className="font-sans text-xs font-semibold uppercase tracking-wide text-white/50">
               Prefer to reach out directly?
             </p>
             <p className="mt-2 font-sans text-sm text-white/85">
-              cebu@isladelcafé.com
+              {franchiseContact.email}
             </p>
-            <p className="font-sans text-sm text-white/85">+63 912 345 6789</p>
+            <p className="font-sans text-sm text-white/85">
+              {franchiseContact.phone}
+            </p>
+            <PlaceholderNote tone="dark">{franchiseContact.note}</PlaceholderNote>
           </div>
         </div>
       </div>
@@ -406,6 +526,14 @@ function FranchiseForm() {
               We've received your franchise inquiry. Our team will review it and
               get back to you soon.
             </p>
+            {isDemoMode && (
+              <p className="mt-6 max-w-sm border border-dashed border-isla-black/25 px-4 py-3 font-sans text-xs leading-relaxed text-isla-black/60">
+                <span className="mr-2 font-semibold uppercase tracking-[0.18em] text-isla-gold">
+                  Demo
+                </span>
+                This inquiry was not actually sent.
+              </p>
+            )}
           </div>
         ) : (
           <form
@@ -489,70 +617,118 @@ function FranchiseForm() {
             </div>
 
             <div>
-              <SectionLabel number="2" title="Investment" />
-              <label
-                htmlFor="budget"
-                className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-isla-black/70"
-              >
-                Estimated Investment Budget
-              </label>
-              <div className="relative">
-                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-isla-black/35">
-                  <WalletIcon />
-                </span>
-                <select
-                  id="budget"
+              <SectionLabel number="2" title="Your Plans" />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <SelectField
+                  label="Estimated Investment Budget"
                   name="budget"
                   value={form.budget}
                   onChange={handleChange}
-                  className="w-full appearance-none rounded-md border border-isla-black/20 bg-white py-3 pl-10 pr-10 font-sans text-sm text-isla-black transition-colors focus:border-isla-gold focus:outline-none"
-                >
-                  {BUDGET_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-                <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-isla-black/35">
-                  <ChevronIcon />
-                </span>
+                  options={budgetOptions}
+                  error={errors.budget}
+                  icon={<WalletIcon />}
+                />
+                <SelectField
+                  label="When Do You Hope to Open?"
+                  name="openingTimeline"
+                  value={form.openingTimeline}
+                  onChange={handleChange}
+                  options={timelineOptions}
+                  error={errors.openingTimeline}
+                  icon={<ClockIcon />}
+                />
+                <SelectField
+                  label="Do You Have a Location?"
+                  name="hasSpace"
+                  value={form.hasSpace}
+                  onChange={handleChange}
+                  options={spaceOptions}
+                  icon={<PinIcon />}
+                  optional
+                />
+                <SelectField
+                  label="Business Experience"
+                  name="experience"
+                  value={form.experience}
+                  onChange={handleChange}
+                  options={experienceOptions}
+                  icon={<BriefcaseIcon />}
+                  optional
+                />
               </div>
             </div>
 
             <div>
               <SectionLabel number="3" title="Tell Us More" />
               <label htmlFor="message" className="sr-only">
-                Message
+                Message (optional)
               </label>
               <textarea
                 id="message"
                 name="message"
-                aria-invalid={errors.message ? "true" : undefined}
-                aria-describedby={errors.message ? "message-error" : undefined}
                 rows={4}
                 maxLength={2000}
                 value={form.message}
                 onChange={handleChange}
-                placeholder="Your background, why you're interested in an Isla Del Café franchise, timeline, etc."
-                className={`w-full resize-none rounded-md border px-4 py-3 font-sans text-sm text-isla-black transition-colors focus:outline-none ${
-                  errors.message
-                    ? "border-red-500 focus:border-red-500"
-                    : "border-isla-black/20 focus:border-isla-gold"
-                }`}
+                placeholder="Anything else you'd like us to know? (optional)"
+                className="w-full resize-none rounded-md border border-isla-black/20 px-4 py-3 font-sans text-sm text-isla-black transition-colors focus:border-isla-gold focus:outline-none"
               />
-              {errors.message && (
+              <div className="mt-5">
+                <SelectField
+                  label="How Did You Hear About Us?"
+                  name="source"
+                  value={form.source}
+                  onChange={handleChange}
+                  options={sourceOptions}
+                  optional
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="consent"
+                  name="consent"
+                  checked={form.consent}
+                  onChange={handleChange}
+                  aria-invalid={errors.consent ? "true" : undefined}
+                  aria-describedby={errors.consent ? "consent-error" : undefined}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-isla-black"
+                />
+                <span className="font-sans text-sm text-isla-black/70">
+                  I agree that Isla Del Café may contact me about my franchise
+                  inquiry using the details above.
+                </span>
+              </label>
+              {errors.consent && (
                 <p
-                  id="message-error"
+                  id="consent-error"
                   className="mt-1.5 font-sans text-xs text-red-500"
                 >
-                  {errors.message}
+                  {errors.consent}
                 </p>
               )}
+              <PlaceholderNote>
+                Owner to provide: a link to the privacy notice explaining how
+                inquiry details are used and stored.
+              </PlaceholderNote>
             </div>
 
             {submitError && (
               <p role="alert" className="-mb-4 font-sans text-sm text-red-500">
                 {submitError}
+              </p>
+            )}
+
+            {isDemoMode && (
+              <p className="-mb-4 border border-dashed border-isla-black/25 px-4 py-3 font-sans text-xs leading-relaxed text-isla-black/60">
+                <span className="mr-2 font-semibold uppercase tracking-[0.18em] text-isla-gold">
+                  Demo
+                </span>
+                Inquiries are not being sent yet: no email or form service is
+                connected.
               </p>
             )}
 
@@ -564,7 +740,7 @@ function FranchiseForm() {
               {isSubmitting ? "Sending…" : "Submit Inquiry"}
             </button>
             <p className="-mt-4 font-sans text-xs text-isla-black/50">
-              We typically respond within 2–3 business days.
+              {franchiseContact.responseTime}
             </p>
           </form>
         )}
