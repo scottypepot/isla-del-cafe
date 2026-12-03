@@ -1,0 +1,16 @@
+# Security + caching headers.
+# Read automatically by Netlify and Cloudflare Pages (and ignored by other hosts,
+# where docs/DEPLOYMENT.md has the equivalent settings). Changes here only take
+# effect on the deployed site, not in `npm run dev`.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# Vite gives every built file in /assets a unique name, so browsers and CDNs can keep them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

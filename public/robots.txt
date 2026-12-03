@@ -1,0 +1,5 @@
+# Allow all search engines to crawl the site.
+# Once the real domain is live, add a line such as:
+#   Sitemap: https://YOUR-DOMAIN/sitemap.xml
+User-agent: *
+Allow: /
