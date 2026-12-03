@@ -4,7 +4,7 @@ import heroBackground from "../../assets/locationsection-homepage.webp";
 function FranchiseHero() {
   return (
     <section className="relative w-full">
-      {/* Background image: swap for a franchise-specific photo whenever one is ready */}
+      {/* Background image placeholder — set backgroundImage below once the photo is ready */}
       <div
         className="absolute inset-0 bg-neutral-800"
         style={{

@@ -60,9 +60,6 @@ gzip on; gzip_types text/css application/javascript image/svg+xml application/js
 ```
 
 ### Things that need updating when the site changes
-- **Connecting the Franchise form** (`VITE_FRANCHISE_ENDPOINT`): add the address inquiries are sent to into `connect-src`
-  (for example `connect-src 'self' https://formservice.example.com`). If you forget, the browser blocks the request and
-  visitors see an error message instead of a success screen, so nothing is silently lost, but the form won't work.
 - **Using the branch API** (`VITE_API_URL`)? Add its address to `connect-src`, e.g. `connect-src 'self' https://api.yourdomain.com`.
   If branch photos come from another domain, `img-src` already allows any https image.
 - **Adding analytics, chat widgets, a form service (EmailJS, Formspree, etc.) or another embed?** Each needs its domain added to the
@@ -91,10 +88,7 @@ is always re-checked. That is what makes repeat visits fast and keeps CDN load l
 - Check the result with https://securityheaders.com and https://pagespeed.web.dev once the site is live.
 
 ## 6. Before launch checklist
-- [ ] The Franchise form is in **demo mode** until it is connected: it shows a visible "Demo" warning and nothing is sent.
-      Set `VITE_FRANCHISE_ENDPOINT` (see `.env.example`) and add that address to `connect-src`; the warning then disappears by itself.
-- [ ] Fill in the Franchise page content in `src/components/data/franchiseData.js`, then set `SHOW_PLACEHOLDER_NOTES` to `false`
-      in `storyData.js`. Confirm the four "Why franchise" statements are accurate: they came from the original page.
+- [ ] The Franchise form currently does **not** send anything (see `FranchiseForm.jsx`). Connect it to a real email/backend service first.
 - [ ] Replace the placeholder contact details (email and phone) in the footer and Franchise page.
 - [ ] Replace the sample GrabFood/foodpanda links with each branch's official links (`locationsData.js`).
 - [ ] Run `npm audit` and `npm run build` on your machine.
