@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import palmTree from "../../assets/palm-tree.png";
+import sidebarPhoto from "../../assets/locationsection-homepage.webp";
 import PlaceholderNote from "../story/PlaceholderNote.jsx";
 import { submitInquiry, isDemoMode } from "../../services/franchiseApi.js";
 import {
@@ -326,12 +327,12 @@ function Field({
           autoComplete={autoComplete}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
-          className={`w-full rounded-md border bg-white py-3 font-sans text-sm text-isla-black transition-colors focus:outline-none ${
+          className={`w-full rounded-xl border bg-isla-cream/50 py-3.5 font-sans text-sm text-isla-black transition-all duration-200 placeholder:text-isla-black/35 focus:bg-white focus:outline-none focus:ring-4 ${
             icon ? "pl-10 pr-4" : "px-4"
           } ${
             error
-              ? "border-red-500 focus:border-red-500"
-              : "border-isla-black/20 focus:border-isla-gold"
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
+              : "border-isla-black/10 hover:border-isla-black/25 focus:border-isla-gold focus:ring-isla-gold/20"
           }`}
         />
       </div>
@@ -380,12 +381,12 @@ function SelectField({
           onChange={onChange}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
-          className={`w-full appearance-none rounded-md border bg-white py-3 pr-10 font-sans text-sm transition-colors focus:outline-none ${
+          className={`w-full appearance-none rounded-xl border bg-isla-cream/50 py-3.5 pr-10 font-sans text-sm transition-all duration-200 focus:bg-white focus:outline-none focus:ring-4 ${
             icon ? "pl-10" : "pl-4"
           } ${value ? "text-isla-black" : "text-isla-black/45"} ${
             error
-              ? "border-red-500 focus:border-red-500"
-              : "border-isla-black/20 focus:border-isla-gold"
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
+              : "border-isla-black/10 hover:border-isla-black/25 focus:border-isla-gold focus:ring-isla-gold/20"
           }`}
         >
           <option value="">Select…</option>
@@ -478,10 +479,19 @@ function FranchiseForm() {
       {/* Left: branded sidebar */}
       <div className="relative overflow-hidden bg-isla-black px-8 py-10 text-white md:col-span-2 sm:px-10 md:py-12">
         <img
+          src={sidebarPhoto}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-isla-black/70 via-isla-black/60 to-isla-black" />
+        <img
           src={palmTree}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-8 -right-10 h-48 w-48 rotate-[8deg] object-contain opacity-[0.08]"
+          className="pointer-events-none absolute -bottom-8 -right-10 h-48 w-48 rotate-[8deg] object-contain opacity-[0.12]"
         />
         <span className="pointer-events-none absolute -bottom-12 -right-12 h-56 w-56 rounded-full bg-isla-gold/20 blur-3xl" />
 
@@ -489,10 +499,10 @@ function FranchiseForm() {
           <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-isla-gold">
             Isla Del Café
           </p>
-          <h2 className="mt-2 font-sans text-2xl font-extrabold uppercase leading-tight sm:text-3xl">
+          <h2 className="mt-3 font-sans text-3xl font-extrabold uppercase leading-[1.05] sm:text-4xl">
             Franchise With Us
           </h2>
-          <p className="mt-4 font-sans text-sm text-white/70">
+          <p className="mt-5 font-sans text-sm leading-relaxed text-white/75 sm:text-base">
             Bring the Isla Del Café experience to your community. Tell us a bit
             about yourself and we'll take it from there.
           </p>
@@ -528,7 +538,7 @@ function FranchiseForm() {
             </p>
             {isDemoMode && (
               <p className="mt-6 max-w-sm border border-dashed border-isla-black/25 px-4 py-3 font-sans text-xs leading-relaxed text-isla-black/60">
-                <span className="mr-2 font-semibold uppercase tracking-[0.18em] text-isla-gold">
+                <span className="mr-2 font-semibold uppercase tracking-[0.18em] text-isla-gold-deep">
                   Demo
                 </span>
                 This inquiry was not actually sent.
@@ -671,7 +681,7 @@ function FranchiseForm() {
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Anything else you'd like us to know? (optional)"
-                className="w-full resize-none rounded-md border border-isla-black/20 px-4 py-3 font-sans text-sm text-isla-black transition-colors focus:border-isla-gold focus:outline-none"
+                className="w-full resize-none rounded-xl border border-isla-black/10 bg-isla-cream/50 px-4 py-3.5 font-sans text-sm text-isla-black transition-all duration-200 placeholder:text-isla-black/35 hover:border-isla-black/25 focus:border-isla-gold focus:bg-white focus:outline-none focus:ring-4 focus:ring-isla-gold/20"
               />
               <div className="mt-5">
                 <SelectField
@@ -724,7 +734,7 @@ function FranchiseForm() {
 
             {isDemoMode && (
               <p className="-mb-4 border border-dashed border-isla-black/25 px-4 py-3 font-sans text-xs leading-relaxed text-isla-black/60">
-                <span className="mr-2 font-semibold uppercase tracking-[0.18em] text-isla-gold">
+                <span className="mr-2 font-semibold uppercase tracking-[0.18em] text-isla-gold-deep">
                   Demo
                 </span>
                 Inquiries are not being sent yet: no email or form service is
@@ -735,7 +745,7 @@ function FranchiseForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-md bg-isla-black px-6 py-3.5 font-sans text-sm font-bold uppercase tracking-wide text-white transition-colors duration-200 hover:bg-isla-gold hover:text-isla-black disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:self-start"
+              className="w-full rounded-full bg-isla-black px-10 py-4 font-sans text-sm font-bold uppercase tracking-[0.15em] text-white transition-all duration-200 hover:bg-isla-gold hover:text-isla-black hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:self-start"
             >
               {isSubmitting ? "Sending…" : "Submit Inquiry"}
             </button>
