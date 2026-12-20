@@ -7,17 +7,17 @@
 // NOT verified recipes. Please review/correct every list below, especially
 // for allergen accuracy, before this goes live.
 
-import caramelLatte from "../../assets/menu-items/caramel-latte.jpg";
-import whiteMocha from "../../assets/menu-items/white-mocha.jpg";
-import spanishLatte from "../../assets/menu-items/Spanish-latte.jpg";
-import javaChips from "../../assets/menu-items/java-chips.jpg";
-import merryMatcha from "../../assets/menu-items/merry-matcha.jpg";
-import strawberryMatcha from "../../assets/menu-items/strawberry-matcha.jpg";
-import darkCocaMilk from "../../assets/menu-items/dark-coca-milk.jpg";
-import strawberryMilk from "../../assets/menu-items/strawberry-milk.jpg";
-import ubeTaroMilk from "../../assets/menu-items/ube-taro-milk.jpg";
-import pinkLychee from "../../assets/menu-items/pink-lychee.jpg";
-import purpleLemonade from "../../assets/menu-items/purple-lemonade.jpg";
+import caramelLatte from "../../assets/menu-items/caramel-latte.webp";
+import whiteMocha from "../../assets/menu-items/white-mocha.webp";
+import spanishLatte from "../../assets/menu-items/Spanish-latte.webp";
+import javaChips from "../../assets/menu-items/java-chips.webp";
+import merryMatcha from "../../assets/menu-items/merry-matcha.webp";
+import strawberryMatcha from "../../assets/menu-items/strawberry-matcha.webp";
+import darkCocaMilk from "../../assets/menu-items/dark-coca-milk.webp";
+import strawberryMilk from "../../assets/menu-items/strawberry-milk.webp";
+import ubeTaroMilk from "../../assets/menu-items/ube-taro-milk.webp";
+import pinkLychee from "../../assets/menu-items/pink-lychee.webp";
+import purpleLemonade from "../../assets/menu-items/purple-lemonade.webp";
 
 export const categories = [
   { id: "all", label: "ALL", navLabel: "All" },

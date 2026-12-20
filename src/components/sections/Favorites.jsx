@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import ExpressoMenu from "../../assets/expresso-menu.jpg";
-import MatchaMenu from "../../assets/matcha-menu.jpg";
-import MilkMenu from "../../assets/milk-menu.jpg";
+import ExpressoMenu from "../../assets/expresso-menu.webp";
+import MatchaMenu from "../../assets/matcha-menu.webp";
+import MilkMenu from "../../assets/milk-menu.webp";
 
 const CATEGORIES = [
   {

@@ -8,7 +8,6 @@ function LocationCard({
   name,
   address,
   hours,
-  social,
   mapQuery,
   latitude,
   longitude,
@@ -41,26 +40,22 @@ function LocationCard({
 
   return (
     <div className="flex flex-col">
-      {/* Poster tile */}
-      <div
-        className="group relative aspect-square w-full overflow-hidden rounded-lg bg-neutral-800 transition-transform duration-300 hover:scale-[1.02]"
-        style={
-          image
-            ? {
-                backgroundImage: `url(${image})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }
-            : undefined
-        }
-      >
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
-
-        {/* Photo placeholder — shown until the branch has an `image` */}
-        {!image && (
+      {/* Poster tile — the poster image carries all of the branch text */}
+      <div className="group relative aspect-square w-full overflow-hidden rounded-lg bg-neutral-800 transition-transform duration-300 hover:scale-[1.02]">
+        {image ? (
+          <img
+            src={image}
+            alt={`Isla Del Café ${name}. ${address}. Store hours: ${hours.join(", ")}.`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          /* Fallback for a branch that has no poster yet (e.g. a new branch
+             coming from the API): just enough to identify it. */
           <div
             data-asset-slot={`location-${id}-photo`}
-            className="absolute inset-3 flex flex-col items-center justify-start gap-2 rounded-md border border-dashed border-white/15 bg-gradient-to-br from-neutral-700/70 via-neutral-800 to-neutral-950 pt-[9%]"
+            className="absolute inset-3 flex flex-col items-center justify-center gap-3 rounded-md border border-dashed border-white/15 bg-gradient-to-br from-neutral-700/70 via-neutral-800 to-neutral-950 p-4 text-center"
           >
             <img
               src={palmTree}
@@ -68,41 +63,14 @@ function LocationCard({
               aria-hidden="true"
               className="h-10 w-10 opacity-60 sm:h-12 sm:w-12"
             />
-            <span className="font-sans text-[0.6rem] font-semibold uppercase tracking-[0.25em] text-white/55">
-              Photo coming soon
-            </span>
+            <div>
+              <h3 className="font-sans text-xl font-extrabold uppercase leading-tight text-isla-gold">
+                {name}
+              </h3>
+              <p className="mt-1 font-sans text-sm text-white/80">{address}</p>
+            </div>
           </div>
         )}
-
-        <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
-          <span className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/70">
-            Isla Del Café
-          </span>
-
-          <div>
-            <h3 className="font-sans text-2xl font-extrabold uppercase leading-[1.05] text-isla-gold sm:text-3xl">
-              {name}
-            </h3>
-            <p className="mt-1 font-sans text-sm text-white sm:text-base">
-              {address}
-            </p>
-
-            <div className="mt-4">
-              <span className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.15em] text-isla-gold">
-                Store Hours
-              </span>
-              <div className="mt-1 space-y-0.5 font-sans text-xs text-white/90 sm:text-sm">
-                {hours.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-            </div>
-
-            {social && (
-              <p className="mt-4 font-sans text-xs text-white/70">@{social}</p>
-            )}
-          </div>
-        </div>
       </div>
 
       {/* Trigger button */}

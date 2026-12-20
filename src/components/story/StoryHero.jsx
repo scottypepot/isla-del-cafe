@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Navbar from "../layout/Navbar.jsx";
 import PalmDivider from "./PalmDivider.jsx";
-import backgroundImage from "../../assets/homepage.jpg";
+import backgroundImage from "../../assets/homepage.webp";
 import { storyHero } from "../data/storyData.js";
 
 export default function StoryHero() {
@@ -12,6 +12,8 @@ export default function StoryHero() {
         src={backgroundImage}
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
         className="story-hero-zoom absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-black/55" />
