@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import PalmTreeIcon from "../../assets/palm-tree.png";
-import LocationsBackground from "../../assets/locationsection-homepage.webp";
+import LocationsBackground from "../../assets/locationsection-homepage.jpg";
 
 export default function LocationsCTA() {
   return (

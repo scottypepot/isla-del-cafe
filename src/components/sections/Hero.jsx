@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import backgroundImage from "../../assets/homepage.webp";
-import islaLogo from "../../assets/islalogo.webp";
+import backgroundImage from "../../assets/homepage.jpg";
+import islaLogo from "../../assets/islalogo.png";
 
 export default function Hero() {
   return (
@@ -13,8 +13,6 @@ export default function Hero() {
         src={backgroundImage}
         alt=""
         aria-hidden="true"
-        fetchPriority="high"
-        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
       />
 
@@ -34,7 +32,7 @@ export default function Hero() {
           />
         </div>
 
-        <h1
+        <p
           className="hero-fade-up font-sans font-bold tracking-wide text-white"
           style={{
             fontSize: "clamp(1.25rem, 2.2vw, 2rem)",
@@ -42,7 +40,7 @@ export default function Hero() {
           }}
         >
           Your New Iced Coffee Standard.
-        </h1>
+        </p>
 
         <Link
           to="/our-story"

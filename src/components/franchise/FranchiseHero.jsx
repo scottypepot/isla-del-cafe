@@ -1,21 +1,20 @@
 import Navbar from "../layout/Navbar.jsx";
-import heroBackground from "../../assets/locationsection-homepage.webp";
 
 function FranchiseHero() {
   return (
-    <section className="relative w-full">
+    <section className="relative w-full overflow-hidden">
       {/* Background image placeholder — set backgroundImage below once the photo is ready */}
       <div
         className="absolute inset-0 bg-neutral-800"
         style={{
-          backgroundImage: `url(${heroBackground})`,
           backgroundSize: "cover",
-          backgroundPosition: "center 40%",
+          backgroundPosition: "center",
+          // backgroundImage: "url('/franchise-hero.jpg')",
         }}
       />
       <div className="absolute inset-0 bg-black/60" />
 
-      <div className="relative z-20">
+      <div className="relative z-10">
         <Navbar />
         <div
           className="flex items-center justify-center text-center px-6"
