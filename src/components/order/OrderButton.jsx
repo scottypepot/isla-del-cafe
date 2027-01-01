@@ -3,6 +3,7 @@ import useOrder from "../../hooks/useOrder.js";
 // "Order Now" button that opens the Order Now dialog.
 //   variant="nav"  — white outline, for dark backgrounds (navbar, dark bands)
 //   variant="dark" — solid black, for light backgrounds
+//   variant="gold" — solid gold, for dark backgrounds where it should stand out
 export default function OrderButton({
   variant = "dark",
   className = "",
@@ -14,7 +15,9 @@ export default function OrderButton({
   const variantClasses =
     variant === "nav"
       ? "border-white text-white hover:bg-white hover:text-isla-black"
-      : "border-isla-black bg-isla-black text-white hover:bg-transparent hover:text-isla-black";
+      : variant === "gold"
+        ? "border-isla-gold bg-isla-gold font-bold text-isla-black hover:border-white hover:bg-white"
+        : "border-isla-black bg-isla-black text-white hover:bg-transparent hover:text-isla-black";
 
   return (
     <button

@@ -42,7 +42,7 @@ export default function FranchiseHero() {
 
       <Navbar />
 
-      <div className="mx-auto flex w-full max-w-[77rem] flex-1 flex-col justify-end px-6 pb-14 pt-36 sm:px-10 lg:pb-24">
+      <div className="mx-auto flex w-full max-w-[160rem] flex-1 flex-col justify-end px-6 pb-14 pt-36 sm:px-10 lg:px-16 lg:pb-24 2xl:pb-28">
         <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p
@@ -56,7 +56,7 @@ export default function FranchiseHero() {
             <h1
               className="hero-fade-up mt-5 font-sans font-extrabold leading-[1.02] tracking-tight text-white"
               style={{
-                fontSize: "clamp(2.25rem, 4.6vw, 3.9rem)",
+                fontSize: "clamp(2.25rem, 4.4vw, 6rem)",
                 animationDelay: "0.3s",
               }}
             >
@@ -64,7 +64,7 @@ export default function FranchiseHero() {
             </h1>
 
             <p
-              className="hero-fade-up mt-6 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg"
+              className="hero-fade-up mt-6 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg 2xl:mt-8 2xl:max-w-2xl 2xl:text-xl"
               style={{ animationDelay: "0.55s" }}
             >
               {franchiseIntro.text}
@@ -76,7 +76,7 @@ export default function FranchiseHero() {
             >
               <a
                 href="#inquiry"
-                className="group inline-flex items-center gap-3 rounded-full bg-isla-gold px-8 py-4 font-sans text-xs font-bold tracking-[0.2em] text-isla-black transition-colors duration-200 hover:bg-white"
+                className="group inline-flex items-center gap-3 rounded-full bg-isla-gold px-8 py-4 font-sans text-xs font-bold tracking-[0.2em] text-isla-black transition-colors duration-200 hover:bg-white 2xl:px-10 2xl:py-5 2xl:text-sm"
               >
                 {franchiseIntro.cta}
                 <svg
@@ -98,23 +98,23 @@ export default function FranchiseHero() {
               </a>
               <a
                 href="#how-it-works"
-                className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white/80 underline decoration-white/30 underline-offset-8 transition-colors duration-200 hover:text-white hover:decoration-isla-gold"
+                className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white/80 underline decoration-white/30 underline-offset-8 transition-colors duration-200 hover:text-white hover:decoration-isla-gold 2xl:text-sm"
               >
                 See how it works
               </a>
             </div>
 
-            <div className="max-w-xl">
+            <div className="max-w-xl 2xl:max-w-2xl">
               <PlaceholderNote tone="dark">{franchiseIntro.note}</PlaceholderNote>
             </div>
           </div>
 
           {stats.length > 0 && (
             <div
-              className="hero-fade-up lg:col-span-5"
+              className="hero-fade-up lg:col-span-5 2xl:col-span-4 2xl:col-start-9"
               style={{ animationDelay: "1s" }}
             >
-              <div className="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+              <div className="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8 2xl:p-10">
                 <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-white/60">
                   Isla Del Café at a glance
                 </p>
@@ -123,11 +123,11 @@ export default function FranchiseHero() {
                     <div key={stat.id}>
                       <dd
                         className="font-sans font-extrabold leading-none text-isla-gold"
-                        style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
+                        style={{ fontSize: "clamp(2rem, 3.6vw, 4rem)" }}
                       >
                         <CountUp value={stat.value} />
                       </dd>
-                      <dt className="mt-3 font-sans text-xs font-medium leading-snug text-white/70">
+                      <dt className="mt-3 font-sans text-xs font-medium leading-snug text-white/70 2xl:text-sm">
                         {stat.label}
                       </dt>
                     </div>

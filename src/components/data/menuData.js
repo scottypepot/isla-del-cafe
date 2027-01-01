@@ -3,6 +3,9 @@
 // `tag` links a drink back to its Favorites category (espresso / matcha / milk)
 // so clicking a Favorites card can deep-link into a pre-filtered view.
 //
+// `price` is optional (a number like 149, or text like "₱149"). Items without
+// one simply show no price; add it here whenever the owner supplies prices.
+//
 // `ingredients` is a first-pass guess based on each item's name — these are
 // NOT verified recipes. Please review/correct every list below, especially
 // for allergen accuracy, before this goes live.

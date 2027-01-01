@@ -19,7 +19,7 @@ export default function FranchiseSteps() {
       id="how-it-works"
       className="overflow-hidden bg-white px-6 pb-36 pt-24 sm:px-10 sm:pb-40 sm:pt-32"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl 2xl:max-w-[88rem]">
         <Reveal>
           <FranchiseHeading
             eyebrow={franchiseSteps.eyebrow}

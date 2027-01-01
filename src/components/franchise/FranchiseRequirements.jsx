@@ -23,7 +23,7 @@ export default function FranchiseRequirements() {
         className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-menu-tile/30 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-6xl 2xl:max-w-[88rem]">
         <Reveal>
           <FranchiseHeading
             eyebrow={franchiseRequirements.eyebrow}
