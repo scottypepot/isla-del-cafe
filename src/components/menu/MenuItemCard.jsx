@@ -1,28 +1,50 @@
 import { useState } from "react";
 import useModalBehavior from "../../hooks/useModalBehavior.js";
+import useOrder from "../../hooks/useOrder.js";
+import PlaceholderNote from "../story/PlaceholderNote.jsx";
 import { CloseIcon } from "../ui/icons.jsx";
 
-function MenuItemCard({ name, image, variant, ingredients = [] }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const isDrink = variant === "drink";
+// A price is optional: it only shows once an item has one (number or text).
+function formatPrice(price) {
+  if (price === undefined || price === null || price === "") return null;
+  return typeof price === "number"
+    ? `₱${price.toLocaleString("en-PH")}`
+    : String(price);
+}
 
-  const panelRef = useModalBehavior(isOpen, () => setIsOpen(false));
+function MenuItemCard({
+  name,
+  image,
+  variant,
+  label,
+  price,
+  ingredients = [],
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const { openOrder } = useOrder();
+  const isDrink = variant === "drink";
+  const priceText = formatPrice(price);
+
+  const close = () => setIsOpen(false);
+  const panelRef = useModalBehavior(isOpen, close);
+
+  const handleOrder = () => {
+    close();
+    openOrder();
+  };
 
   return (
     <>
       <button
         type="button"
+        data-menu-item
         onClick={() => setIsOpen(true)}
-        className="group flex flex-col items-center text-center focus:outline-none"
+        className="group flex w-full flex-col text-left focus:outline-none"
       >
         <div
-          className={`flex items-center justify-center overflow-hidden ring-2 ring-transparent transition-all duration-200 group-hover:scale-105 group-hover:ring-isla-gold group-focus-visible:scale-105 group-focus-visible:ring-isla-gold ${
-            isDrink ? "rounded-2xl bg-menu-tile" : "bg-transparent"
+          className={`relative aspect-square w-full overflow-hidden rounded-3xl ring-2 ring-transparent transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:ring-isla-gold group-focus-visible:-translate-y-1 group-focus-visible:ring-isla-gold ${
+            isDrink ? "bg-menu-tile" : "bg-isla-sand"
           }`}
-          style={{
-            width: "clamp(84px, 9vw, 132px)",
-            height: "clamp(84px, 9vw, 132px)",
-          }}
         >
           {image ? (
             <img
@@ -30,33 +52,53 @@ function MenuItemCard({ name, image, variant, ingredients = [] }) {
               alt={name}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
           ) : (
             <span
-              className={`text-xs ${isDrink ? "text-white/70" : "text-neutral-400"}`}
+              className={`flex h-full items-center justify-center text-xs ${
+                isDrink ? "text-white/70" : "text-neutral-400"
+              }`}
             >
               Image
             </span>
           )}
+
+          {/* "details" affordance: always visible so it works on touch screens */}
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-isla-black shadow-md transition-all duration-300 group-hover:bg-isla-gold group-focus-visible:bg-isla-gold"
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path
+                d="M6 1V11M1 6H11"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
         </div>
 
-        <p
-          className="font-semibold text-black mt-3 md:mt-4 transition-colors duration-200 group-hover:text-isla-gold"
-          style={{ fontSize: "clamp(0.95rem, 1.4vw, 1.25rem)" }}
-        >
-          {name}
+        <div className="mt-4 flex items-start justify-between gap-3">
+          <p className="font-sans text-base font-bold leading-snug text-isla-black sm:text-lg">
+            {name}
+          </p>
+          {priceText && (
+            <span className="shrink-0 font-sans text-base font-bold text-isla-gold-deep">
+              {priceText}
+            </span>
+          )}
+        </div>
+        <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-isla-black/45">
+          {label}
         </p>
-
-        <span className="mt-1 font-sans text-[0.65rem] font-semibold uppercase tracking-wide text-isla-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-          Tap to view ingredients
-        </span>
       </button>
 
       {isOpen && (
         <div
           className="modal-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={() => setIsOpen(false)}
+          onClick={close}
         >
           <div
             role="dialog"
@@ -64,42 +106,51 @@ function MenuItemCard({ name, image, variant, ingredients = [] }) {
             aria-label={`${name} details`}
             ref={panelRef}
             tabIndex={-1}
-            className="modal-panel-in relative outline-none w-full max-w-sm overflow-hidden rounded-lg bg-isla-cream"
+            className="modal-panel-in relative flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-isla-cream outline-none"
             onClick={(event) => event.stopPropagation()}
           >
-            {/* Plain color header band — no image, just the tile color as a backdrop */}
             <div
-              className={`relative flex h-20 items-center px-5 sm:px-6 ${
-                isDrink ? "bg-menu-tile" : "bg-isla-sand"
-              }`}
+              className={`relative flex shrink-0 items-center justify-center px-6 py-8 ${
+                image ? "" : "min-h-32"
+              } ${isDrink ? "bg-menu-tile" : "bg-isla-sand"}`}
             >
-              <h3
-                className={`font-sans text-xl font-extrabold uppercase pr-10 ${
-                  isDrink ? "text-white" : "text-isla-black"
-                }`}
-              >
-                {name}
-              </h3>
-
+              {image && (
+                <img
+                  src={image}
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  className="h-48 w-48 rounded-2xl object-cover shadow-xl ring-1 ring-white/20 sm:h-56 sm:w-56"
+                />
+              )}
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={close}
                 aria-label="Close"
-                className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 ${
-                  isDrink
-                    ? "bg-black/25 text-white hover:bg-black/45"
-                    : "bg-isla-black/10 text-isla-black hover:bg-isla-black/20"
-                }`}
+                className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-black/60"
               >
                 <CloseIcon />
               </button>
             </div>
 
-            <div className="p-5 sm:p-6">
-              <p className="font-sans text-xs font-bold uppercase tracking-[0.15em] text-isla-black/50">
+            <div className="overflow-y-auto p-6 sm:p-7">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-isla-gold-deep">
+                {label}
+              </p>
+              <div className="mt-2 flex items-start justify-between gap-4">
+                <h3 className="font-sans text-2xl font-extrabold uppercase leading-tight text-isla-black">
+                  {name}
+                </h3>
+                {priceText && (
+                  <span className="shrink-0 font-sans text-xl font-bold text-isla-gold-deep">
+                    {priceText}
+                  </span>
+                )}
+              </div>
+
+              <p className="mt-6 font-sans text-xs font-bold uppercase tracking-[0.15em] text-isla-black/50">
                 Ingredients
               </p>
-
               {ingredients.length > 0 ? (
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {ingredients.map((ingredient) => (
@@ -116,6 +167,22 @@ function MenuItemCard({ name, image, variant, ingredients = [] }) {
                   Ingredient list coming soon.
                 </p>
               )}
+              <p className="mt-4 font-sans text-xs leading-relaxed text-isla-black/50">
+                Ingredients are a guide only. Please ask our staff about
+                allergens.
+              </p>
+              <PlaceholderNote>
+                Ingredient lists are a first draft written from each item&apos;s
+                name. Owner to confirm every list, especially for allergens.
+              </PlaceholderNote>
+
+              <button
+                type="button"
+                onClick={handleOrder}
+                className="mt-6 w-full rounded-full bg-isla-black px-8 py-4 font-sans text-xs font-bold tracking-[0.2em] text-white transition-colors duration-200 hover:bg-isla-gold hover:text-isla-black"
+              >
+                ORDER DELIVERY
+              </button>
             </div>
           </div>
         </div>

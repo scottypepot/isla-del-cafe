@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Reveal from "./Reveal.jsx";
 import PalmDivider from "./PalmDivider.jsx";
-import closingBackground from "../../assets/locationsection-homepage.jpg";
+import closingBackground from "../../assets/locationsection-homepage.webp";
 import { storyClosing } from "../data/storyData.js";
 
 export default function StoryClosing() {
