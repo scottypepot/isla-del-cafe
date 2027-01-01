@@ -1,9 +1,9 @@
 import Navbar from "../layout/Navbar";
-import menuNavbarBg from "../../assets/menu-section-navbar.webp";
+import menuNavbarBg from "../../assets/menu-section-navbar.jpg";
 
 function MenuHero() {
   return (
-    <section className="relative w-full">
+    <section className="relative w-full overflow-hidden">
       {/* Background image placeholder — set backgroundImage below once the photo is ready */}
       <div
         className="absolute inset-0 bg-neutral-800"
@@ -15,7 +15,7 @@ function MenuHero() {
       />
       <div className="absolute inset-0 bg-black/60" />
 
-      <div className="relative z-20">
+      <div className="relative z-10">
         <Navbar />
         <div
           className="flex items-center justify-center text-center px-6"

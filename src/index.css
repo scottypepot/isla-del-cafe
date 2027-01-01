@@ -10,8 +10,6 @@
   --color-isla-sand: #e7ddcc;
   --color-menu-tile: #8b5a3d;
   --color-isla-gold: #d9a441;
-  /* deeper gold for small text on light backgrounds (passes WCAG AA) */
-  --color-isla-gold-deep: #8f6410;
 }
 
 html {
@@ -22,20 +20,6 @@ body {
   font-family: var(--font-sans);
   color: var(--color-isla-black);
   background-color: var(--color-isla-cream);
-}
-
-/* No dragging of images, links or buttons (no ghost image or URL preview).
-   Text stays selectable. See also hooks/useDisableDrag.js for other browsers. */
-img,
-a,
-button {
-  -webkit-user-drag: none;
-}
-
-img,
-button {
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 /* ---------------------------------- */
@@ -258,24 +242,6 @@ button {
   animation: story-hero-zoom 2.4s ease-out forwards;
 }
 
-/* Franchise page: slow scrolling brand strip */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 40s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 /* ---------------------------------- */
 /* Respect users who've asked their   */
 /* OS to reduce motion                */
@@ -290,8 +256,7 @@ button {
   .modal-panel-in,
   .hero-fade-up,
   .hero-scroll-cue,
-  .story-hero-zoom,
-  .marquee-track {
+  .story-hero-zoom {
     animation: none;
     opacity: 1;
     transform: none;

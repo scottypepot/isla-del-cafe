@@ -1,4 +1,4 @@
-import FooterBackground from "../../assets/contact-section.webp";
+import FooterBackground from "../../assets/contact-section.jpg";
 
 export default function Footer() {
   return (
